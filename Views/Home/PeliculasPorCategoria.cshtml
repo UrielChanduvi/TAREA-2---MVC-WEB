@@ -1,0 +1,28 @@
+@model List<Pelicula>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-info text-white text-center">
+                    <h2 class="mb-0">Películas de la categoría: @ViewBag.Categoria</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush mb-4">
+                        @foreach (var peli in Model)
+                        {
+                            <li class="list-group-item">
+                                <strong>@peli.Titulo</strong><br />
+                                <span class="text-muted">@peli.Descripcion</span>
+                            </li>
+                        }
+                    </ul>
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">Volver a categorías</a>
+                        <a asp-action="SugerirPelicula" class="btn btn-success">¿Quieres sugerir una película?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -2,7 +2,30 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@model List<Categoria>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2 class="mb-0">Categorías de Películas</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush mb-4">
+                        @foreach (var cat in Model)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>@cat.Nombre</span>
+                                <a asp-action="PeliculasPorCategoria" asp-route-id="@cat.Id" class="btn btn-outline-primary btn-sm">Ver películas</a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="text-center">
+                        <a asp-action="SugerirPelicula" class="btn btn-success btn-lg">Sugerir una película</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
